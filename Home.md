@@ -1,52 +1,41 @@
-# Showstopper Wiki
+# Showstopper
 
-**Showstopper** is a cinematic enhancement, combat choreography, dynamic blood, 2.5D movement, lighting, UI, and analytics module for **Foundry VTT v14**.
+Foundry VTT v14 module for combat animations, blood decals, 2.5D token movement, lighting, player portraits, and roll statistics.
 
-Every subsystem is designed for smooth 60 FPS canvas rendering, native multiplayer synchronization over Foundry's built-in module socket (`socketlib` is not required), and clean programmatic control via `globalThis.showstopper` (`game.modules.get("showstopper").api`).
+Public API lives on `globalThis.showstopper` (also exposed at `game.modules.get("showstopper").api`). `socketlib` is not required.
 
----
+## Pages
 
-## Documentation Map
-
-### Table Setup & Controls
-- **[[Configuration and Controls|Configuration-and-Controls]]** — Settings menus, world vs. client preferences, keybindings, scene tools, and per-document flags.
-
-### Core Subsystems
-- **[[Combat Animations and Damage Numbers|Combat-Animations-and-Damage-Numbers]]** — Melee, ranged, firearm, and spell attack choreography, close-dodge slow-motion reactions, Automated Animations sync, mesh tweening, and arcing damage numbers.
-- **[[Dynamic Blood and Trail Brush|Dynamic-Blood-and-Trail-Brush]]** — Directional splatters, death pools, footprints, drying and rain washout, bloodied token overlays (including video-token motion tracking), blood zones, and the GM Trail Brush HUD.
-- **[[Token Movement and Elevation|Token-Movement-and-Elevation]]** — Grounded strides, jump arcs, aerial hover, swimming, climbing, crawling, burrowing, fall plunges with parkour landing rolls, and 2.5D elevation perspective.
-- **[[Lighting, Doors, and Vision|Lighting-Doors-and-Vision]]** — Soft light edges, photometric falloff, creature peripheral vision profiles, Token-Eye preview, outdoor cave light spill, animated door lighting, and mouse-wheel door peeking.
-- **[[UI, Portraits, Camera, and Vignettes|UI-Portraits-Camera-and-Vignettes]]** — Player portrait dock with voice activity and raised-hand requests, live token drag preview, health and condition vignettes, smooth camera & UI scroll, cinematic letterbox bars, and inventory toast notifications.
-- **[[Roll Statistics|Roll-Statistics]]** — Session and campaign combat & roll analytics for D&D 5e (`dnd5e` 6.0+), summon attribution, dice karma, ally synergy, and chat exports.
-
-### Scripting & Extension SDK
-- **[[Time Dilation API|Time-Dilation-API]]** — Real-time global slow-motion and complete time stop (`1-100%`), layered time ramps, video/Sequencer/audio warp, and **token ignore lists** for tokens that move normally while time is slowed or stopped.
-- **[[Developer SDK and Custom Effects|Developer-SDK-and-Custom-Effects]]** — Registering custom cut-ins (`introductions`, `openings`, `endings`, custom menu tabs) and token-destruction `finishers` with `FinisherRunner`.
-
----
+- [[Configuration and Controls|Configuration-and-Controls]]: Settings windows, keybindings, scene tools, and document flags.
+- [[Combat Animations and Damage Numbers|Combat-Animations-and-Damage-Numbers]]: Attack animations, close-dodge slow motion, Automated Animations sync, `meshAnim`, and damage numbers.
+- [[Dynamic Blood and Trail Brush|Dynamic-Blood-and-Trail-Brush]]: Hit splatters, death pools, footprints, drying, rain washout, bloodied token coat, and GM trail brush.
+- [[Token Movement and Elevation|Token-Movement-and-Elevation]]: Movement animations, jump arcs, flight, falling, and 2.5D elevation perspective.
+- [[Lighting, Doors, and Vision|Lighting-Doors-and-Vision]]: Light falloff, creature vision profiles, outdoor light spill, animated door lighting, and mouse-wheel door peek.
+- [[UI, Portraits, Camera, and Vignettes|UI-Portraits-Camera-and-Vignettes]]: Portrait dock, raised-hand queue, drag preview, vignettes, smooth camera, smooth scroll, letterbox bars, and inventory toasts.
+- [[Roll Statistics|Roll-Statistics]]: Session and campaign roll tracking for D&D 5e (`dnd5e` 6.0+).
+- [[Time Dilation API|Time-Dilation-API]]: Global slow motion and time stop (`1-100%`), audio/video sync, and token ignore lists.
+- [[Developer SDK and Custom Effects|Developer-SDK-and-Custom-Effects]]: Custom cut-ins (`introductions`, `openings`, `endings`) and token finishers.
 
 ## Installation
 
-Install directly in Foundry VTT (**Setup -> Add-on Modules -> Install Module**) using the manifest URL:
+Manifest URL (**Setup -> Add-on Modules -> Install Module**):
 
 ```text
 https://github.com/SweetyHake/Showstopper/releases/latest/download/module.json
 ```
 
-Or download `showstopper.zip` from the [Latest Release](https://github.com/SweetyHake/Showstopper/releases/latest) and extract it into `<FoundryData>/Data/modules/showstopper`.
+Manual install: download `showstopper.zip` from [Releases](https://github.com/SweetyHake/Showstopper/releases/latest) and extract into `<FoundryData>/Data/modules/showstopper`.
 
----
+## Compatibility
 
-## System & Module Compatibility
-
-| Feature | System Requirement | Optional Integrations |
+| Feature | System | Optional Modules |
 | :--- | :--- | :--- |
-| **Time Dilation & Token Ignore** | Any system (Foundry v14) | **Sequencer**, **JB2A** |
-| **Dynamic Blood & Trail Brush** | Any system (D&D 5e auto-triggers) | **Wild Canvas**, **3D Canvas** (`levels-3d-preview`) |
-| **2.5D Token Movement & Elevation** | Any system (D&D 5e sheet speeds) | **Wild Canvas**, **3D Canvas** (`levels-3d-preview`) |
-| **Immersive Lighting, Doors & Peek** | Any system (Foundry v14) | **Boundless** |
-| **Portraits, Camera, Scroll & Vignettes** | Any system (Foundry v14) | Native WebRTC / external voice modes |
-| **Inventory Notifications & Rarity** | `dnd5e`, `pf2e`, `sf2e` | Respects unidentified items |
-| **Combat Attack Choreography** | `dnd5e` (v6.0+) | **Midi-QOL**, **Sequencer**, **JB2A**, **Automated Animations**, **3D Canvas** |
-| **Roll Statistics** | `dnd5e` (v6.0+) | **Midi-QOL** (including undo damage tracking) |
-| **Cut-In & Finisher Extension SDK** | Any system (Foundry v14) | **Sequencer**, **JB2A** |
+| Time Dilation & Token Ignore | Any (v14) | Sequencer, JB2A |
+| Blood & Trail Brush | Any (auto-triggers in `dnd5e`) | Wild Canvas, 3D Canvas (`levels-3d-preview`) |
+| 2.5D Movement & Elevation | Any (sheet speeds in `dnd5e`) | Wild Canvas, 3D Canvas (`levels-3d-preview`) |
+| Lighting, Doors & Peek | Any (v14) | Boundless |
+| Portraits, Camera, Scroll & Vignettes | Any (v14) | WebRTC voice |
+| Inventory Notifications | `dnd5e`, `pf2e`, `sf2e` | - |
+| Combat Animations | `dnd5e` 6.0+ | Midi-QOL, Sequencer, JB2A, Automated Animations, 3D Canvas |
+| Roll Statistics | `dnd5e` 6.0+ | Midi-QOL |
+| Cut-In & Finisher SDK | Any (v14) | Sequencer, JB2A |

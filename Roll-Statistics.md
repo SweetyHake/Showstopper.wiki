@@ -1,43 +1,31 @@
 # Roll Statistics
 
-In **D&D 5e (`dnd5e` 6.0+)**, Showstopper automatically records combat and d20 roll statistics across both the **current session** and the **all-time campaign**, accessible from Actor Sheet header controls (`fa-chart-column`), **Game Settings -> Showstopper -> Roll Statistics**, or `showstopper.stats.open()`.
+Tracks session and campaign combat/d20 rolls in **D&D 5e (`dnd5e` 6.0+)**. Open from Actor Sheet header buttons, **Game Settings -> Showstopper -> Roll Statistics**, or `showstopper.stats.open()`.
 
----
+## Tracked Data
 
-## What Is Tracked
+- **D20 Rolls**: Attacks, saves, ability checks, skills, nat 20s/1s, averages, streaks.
+- **Damage & Healing**: Recorded from actual HP deltas on `dnd5e.preApplyDamage` (no overkill or overheal inflation; reverses automatically on Midi-QOL undo).
+- **Breakdowns**: Per-weapon, per-spell, and per-damage-type totals, kills, hit rates, single-hit records, times downed, death saves.
+- **Summons**: Damage, healing, and kills by summoned creatures are credited to their summoner without double-counting party totals.
+- **Analytics & Feed**: Ally support pairs, nemesis tracking, hottest combat round, searchable roll feed, chat export.
 
-- **D20 Rolls & Dice Karma** — Attack rolls, saving throws, ability checks, skill checks, natural 20s, natural 1s, roll averages, streaks, and luck/karma analytics.
-- **Authoritative Damage & Healing** — Tracked directly from actual HP deltas on `dnd5e.preApplyDamage` (eliminating overkill inflation on corpses and overhealing inflation, and automatically rolling back stats when Midi-QOL's undo-damage button is clicked).
-- **Weapons, Spells & Damage Types** — Per-character breakdowns of most-used weapons, spells, hit rates, max single-hit records, kills, and damage dealt/taken by damage type.
-- **Summon Attribution** — Damage, healing, and kills performed by summoned creatures (`dnd5e` summons, `chris-premades`, `foundry-summons`, `automated-evocations`, `warpgate`, `cat`) are automatically credited to their summoner without double-counting party KPIs.
-- **Synergy, Drama & Hottest Round** — Ally healing/support synergy pairs, nemesis/vendetta tracking, survival metrics (times downed, death saves), and combat round highlights.
-- **Live Rolls Feed & Chat Export** — Searchable roll log with player/character filtering and one-click formatted exports to Foundry chat.
-
----
-
-## Statistics Scripting API (`showstopper.stats`)
+## `showstopper.stats` API
 
 ```js
-// Open the statistics window (optionally focused on a specific Actor or UUID)
 showstopper.stats.open();
 showstopper.stats.open(actor);
 
-// Read stats for one character ("session" | "all")
-const charStats = showstopper.stats.getActorStats(actor, "session");
-
-// Read aggregated stats for all active characters (optionally PCs only)
+const charStats = showstopper.stats.getActorStats(actor, "session"); // "session" | "all"
 const partyStats = showstopper.stats.getAllStats("session", {
   pcOnly: true,
   includeInactive: false
 });
+const log = showstopper.stats.getLog();
 
-// Read the recent roll log array
-const recentRolls = showstopper.stats.getLog();
-
-// Export a character card or party summary to Foundry chat
 await showstopper.stats.exportToChat(actor, "session");
 await showstopper.stats.exportSummaryToChat("session", { pcOnly: true });
 
-// Rotate to a new session (GM only; pass confirm: false for headless macro rotation)
+// Start a new session (GM only)
 await showstopper.stats.newSession({ confirm: true });
 ```
