@@ -1,0 +1,1 @@
+[Showstopper Repository](https://github.com/SweetyHake/Showstopper) · [Latest Release](https://github.com/SweetyHake/Showstopper/releases/latest) · [Report an Issue](https://github.com/SweetyHake/Showstopper/issues)
